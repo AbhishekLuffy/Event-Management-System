@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -61,11 +62,11 @@ public class Package {
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
 	
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "vendor_id", nullable = false)
 	private Vendor vendor;
 
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "category_id", nullable = false)
 	private Category category;
 	
@@ -76,12 +77,12 @@ public class Package {
 //	Package	WishlistItem	@OneToMany	1 : M
 //	WishlistItem	Package	@ManyToOne	M : 1
 	
-	@OneToMany(mappedBy = "eventPackage")
+	@OneToMany(mappedBy = "eventPackage",fetch = FetchType.LAZY)
 	private List<PackageAddOn> packageAddOns;
 
-	@OneToMany(mappedBy = "eventPackage")
+	@OneToMany(mappedBy = "eventPackage",fetch = FetchType.LAZY)
 	private List<BookingItem> bookingItems;
 
-	@OneToMany(mappedBy = "eventPackage")
+	@OneToMany(mappedBy = "eventPackage",fetch = FetchType.LAZY)
 	private List<WishlistItem> wishlistItems;
 }

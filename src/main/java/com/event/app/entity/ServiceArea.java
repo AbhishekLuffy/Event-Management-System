@@ -46,6 +46,6 @@ public class ServiceArea {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "serviceArea")
+    @OneToMany(mappedBy = "serviceArea",fetch = FetchType.LAZY)
     private List<VendorServiceArea> vendorServiceAreas;
 }

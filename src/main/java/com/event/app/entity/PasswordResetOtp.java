@@ -23,10 +23,6 @@ public class PasswordResetOtp {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer passwordResetOtpId;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
-
     @Column(nullable = false, length = 10)
     private String otp;
 
@@ -39,4 +35,8 @@ public class PasswordResetOtp {
     @CreationTimestamp
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

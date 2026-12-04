@@ -57,30 +57,30 @@ public class User {
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Booking> bookings;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Review> reviews;
 
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
     private WishList wishlist;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Notification> notifications;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<PasswordResetOtp> passwordResetOtps;
     
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
 	private List<UserAddress> userAddress;
 	
-	@OneToMany(mappedBy = "user")
+	@OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
 	private List<VendorApplication> vendorApplication;
 	
-	@OneToMany(mappedBy = "reviewedBy")
+	@OneToMany(mappedBy = "reviewedBy", fetch = FetchType.LAZY)
 	private List<VendorApplication> reviewedApplication;
 	
-	@OneToOne(mappedBy = "user")
+	@OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
 	private Vendor vendor;
 	
-	@OneToMany(mappedBy = "createdBy")
+	@OneToMany(mappedBy = "createdBy", fetch = FetchType.LAZY)
 	private List<Category> category;
 }

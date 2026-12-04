@@ -30,17 +30,15 @@ public class WishlistItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer wishlistItemId;
 
-    @ManyToOne
-    @JoinColumn(name = "wishlist_id", nullable = false)
-    private WishList wishlist;
-
-    // Package relationship pending Praveen's Package entity
-
     @CreationTimestamp
     @Column(nullable = false)
     private LocalDateTime addedAt;
     
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "wishlist_id", nullable = false)
+    private WishList wishlist;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "package_id", nullable = false)
     private Package eventPackage;
 }

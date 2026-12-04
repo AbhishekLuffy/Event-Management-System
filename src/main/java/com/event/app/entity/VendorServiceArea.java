@@ -6,6 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -34,16 +35,14 @@ public class VendorServiceArea {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer vendorServiceAreaId;
 	
-	//forign key venderId
-	
 	@CreationTimestamp
 	private LocalDateTime createdAt;
 	
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "service_area_id", nullable = false)
 	private ServiceArea serviceArea;
 	
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "vendor_id", nullable = false)
 	private Vendor vendor;
 }

@@ -25,9 +25,6 @@ public class WishList {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer wishlistId;
 
-    @OneToOne
-    @JoinColumn(name = "user_id", unique = true, nullable = false)
-    private User user;
 
     @CreationTimestamp
     @Column(nullable = false)
@@ -37,6 +34,10 @@ public class WishList {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "wishlist")
+    @OneToMany(mappedBy = "wishlist",fetch = FetchType.LAZY)
     private List<WishlistItem> wishlistItems;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", unique = true, nullable = false)
+    private User user;
 }

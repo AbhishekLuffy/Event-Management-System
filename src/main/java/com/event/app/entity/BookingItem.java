@@ -47,7 +47,7 @@ public class BookingItem {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", nullable = false)
     private Booking booking;
 
@@ -55,17 +55,17 @@ public class BookingItem {
 
     // Vendor relationship pending integration
 
-    @OneToMany(mappedBy = "bookingItem")
+    @OneToMany(mappedBy = "bookingItem",fetch = FetchType.LAZY)
     private List<BookingAddOn> bookingAddOns;
     
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vendor_id", nullable = false)
     private Vendor vendor;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "package_id", nullable = false)
     private Package eventPackage;
     
-    @OneToOne(mappedBy = "bookingItem")
+    @OneToOne(mappedBy = "bookingItem",fetch = FetchType.LAZY)
     private Review review;
 }

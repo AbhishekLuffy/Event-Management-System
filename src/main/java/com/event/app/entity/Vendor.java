@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -52,31 +53,31 @@ public class Vendor {
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
 	
-	@OneToOne
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "user_id",
 	            unique = true, nullable = false)
 	private User user;
 
-	@OneToOne
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "application_id",
 	            unique = true, nullable = false)
 	private VendorApplication vendorApplication;
 	
 	//Vendor	Package	@OneToMany
-	@OneToMany(mappedBy = "vendor")
+	@OneToMany(mappedBy = "vendor",fetch = FetchType.LAZY)
 	private List<Package> packageList;
 	
 	//Vendor	AddOn	@OneToMany
-	@OneToMany(mappedBy = "vendor")
+	@OneToMany(mappedBy = "vendor",fetch = FetchType.LAZY)
 	private List<AddOn> addOn;
 
 
-	@OneToMany(mappedBy = "vendor")
+	@OneToMany(mappedBy = "vendor",fetch = FetchType.LAZY)
 	private List<VendorServiceArea> vendorServiceAreas;
 
-	@OneToMany(mappedBy = "vendor")
+	@OneToMany(mappedBy = "vendor",fetch = FetchType.LAZY)
 	private List<BookingItem> bookingItems;
 
-	@OneToMany(mappedBy = "vendor")
+	@OneToMany(mappedBy = "vendor",fetch = FetchType.LAZY)
 	private List<Review> reviews;
 }

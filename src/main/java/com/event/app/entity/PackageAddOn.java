@@ -38,11 +38,11 @@ public class PackageAddOn {
     @Column(nullable = false)
     private LocalDateTime createdAt;
     
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "package_id", nullable = false)
     private Package eventPackage;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "add_on_id", nullable = false)
     private AddOn addOn;
 }

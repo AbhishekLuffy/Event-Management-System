@@ -24,7 +24,7 @@ public class BookingAddOn {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer bookingAddOnId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_item_id", nullable = false)
     private BookingItem bookingItem;
 
@@ -43,7 +43,7 @@ public class BookingAddOn {
     @Column(nullable = false)
     private LocalDateTime createdAt;
     
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "add_on_id", nullable = false)
     private AddOn addOn;
 }

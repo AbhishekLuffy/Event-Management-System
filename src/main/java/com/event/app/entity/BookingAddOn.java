@@ -24,12 +24,6 @@ public class BookingAddOn {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer bookingAddOnId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "booking_item_id", nullable = false)
-    private BookingItem bookingItem;
-
-    // AddOn relationship pending integration
-
     @Column(nullable = false)
     private Integer quantity;
 
@@ -46,4 +40,8 @@ public class BookingAddOn {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "add_on_id", nullable = false)
     private AddOn addOn;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_item_id", nullable = false)
+    private BookingItem bookingItem;
 }

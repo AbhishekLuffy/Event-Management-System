@@ -47,14 +47,6 @@ public class BookingItem {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "booking_id", nullable = false)
-    private Booking booking;
-
-    // Package relationship pending integration
-
-    // Vendor relationship pending integration
-
     @OneToMany(mappedBy = "bookingItem",fetch = FetchType.LAZY)
     private List<BookingAddOn> bookingAddOns;
     
@@ -68,4 +60,8 @@ public class BookingItem {
     
     @OneToOne(mappedBy = "bookingItem",fetch = FetchType.LAZY)
     private Review review;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_id", nullable = false)
+    private Booking booking;
 }

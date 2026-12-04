@@ -55,10 +55,6 @@ public class AddOn {
 	@JoinColumn(name = "vendor_id", nullable = false)
 	private Vendor vendor;
 	
-//	AddOn	PackageAddOn	@OneToMany	1 : M
-//	PackageAddOn	AddOn	@ManyToOne	M : 1
-//	AddOn	BookingAddOn	@OneToMany	1 : M
-//	BookingAddOn	AddOn	@ManyToOne	M : 1
 	
 	@OneToMany(mappedBy = "addOn", fetch = FetchType.LAZY)
 	private List<PackageAddOn> packageAddOns;

@@ -30,10 +30,6 @@ public class PackageAddOn {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer packageAddOnId;
 
-    // Package relationship pending Praveen's Package entity
-
-    // AddOn relationship pending Praveen's AddOn entity
-
     @CreationTimestamp
     @Column(nullable = false)
     private LocalDateTime createdAt;

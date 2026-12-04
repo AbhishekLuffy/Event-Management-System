@@ -70,12 +70,6 @@ public class Package {
 	@JoinColumn(name = "category_id", nullable = false)
 	private Category category;
 	
-//	Package	PackageAddOn	@OneToMany	1 : M
-//	PackageAddOn	Package	@ManyToOne	M : 1
-//	Package	BookingItem	@OneToMany	1 : M
-//	BookingItem	Package	@ManyToOne	M : 1
-//	Package	WishlistItem	@OneToMany	1 : M
-//	WishlistItem	Package	@ManyToOne	M : 1
 	
 	@OneToMany(mappedBy = "eventPackage",fetch = FetchType.LAZY)
 	private List<PackageAddOn> packageAddOns;

@@ -53,7 +53,6 @@ public class Category {
 	@JoinColumn(name = "user_id",nullable = false)
 	private User createdBy;
 	
-	//@onetomany from category to pacakage
 	@OneToMany(mappedBy = "category",fetch = FetchType.LAZY)
 	private List<Package> packageList;
 }

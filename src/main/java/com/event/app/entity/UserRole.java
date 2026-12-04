@@ -13,6 +13,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,20 +25,29 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(
+	    uniqueConstraints = {
+	        @UniqueConstraint(
+	            columnNames = {"user_id", "role_id"}
+	        )
+	    }
+	)
 public class UserRole {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer userRoleId;
 	
-	@ManyToOne
-	@JoinColumn(name = "user_id")
-	private User user;
-	
+
 	@CreationTimestamp
 	private LocalDateTime assignedAt;
 	
+	
 	@ManyToOne
-	@JoinColumn(name = "role_id")
+	@JoinColumn(name = "user_id", nullable = false)
+	private User user;
+
+	@ManyToOne
+	@JoinColumn(name = "role_id", nullable = false)
 	private Role role;
 }
